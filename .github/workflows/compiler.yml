@@ -1,0 +1,21 @@
+name: Standalone compiler
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  mixed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: CVMStudioLabs/cvm
+          ref: 5595c36dd1560c2e4ac60d9905a26ebbfd97fc13
+          path: sdk
+      - run: |
+          cmake -S sdk -B build/base -DBUILD_TESTING=OFF
+          cmake --build build/base --parallel 4
+          cmake --install build/base --prefix "$PWD/build/Test SDK"
+          cmake -S . -B build/client -DCVM_SDK="$PWD/build/Test SDK"
+          cmake --build build/client
+          ctest --test-dir build/client --output-on-failure

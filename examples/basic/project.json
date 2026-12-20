@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "board": "vm",
+  "source": "main.bas",
+  "build_type": "Debug",
+  "build": {"sources": ["shift.c"], "libraries": ["guest"]},
+  "devices": {},
+  "requires": [],
+  "pins": [],
+  "trace": null
+}
